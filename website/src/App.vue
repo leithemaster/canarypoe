@@ -25,6 +25,7 @@ const coverLines: CoverLine[] = [
   },
 ]
 
+const artUrl = `${import.meta.env.BASE_URL}cover-art.webp`
 const repoUrl = 'https://github.com/leithemaster/canarypoe'
 
 // Decorative barcode: fixed bar widths so it renders the same every time.
@@ -34,7 +35,7 @@ const bars = [3, 1, 2, 1, 1, 3, 2, 1, 3, 1, 1, 2, 1, 3, 2, 2, 1, 1, 3, 1, 2, 1, 
 <template>
   <main class="stage">
     <article class="cover" aria-label="CanaryPoE, coming soon">
-      <img class="art" src="/cover-art.webp" alt="" width="1024" height="1536" />
+      <img class="art" :src="artUrl" alt="" width="1024" height="1536" />
       <div class="grain" aria-hidden="true"></div>
 
       <header class="strip">
