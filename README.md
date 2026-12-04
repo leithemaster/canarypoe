@@ -58,7 +58,7 @@ TBD
 
 ## License
 
-TBD
+MIT. See `LICENSE`. Code taken from other projects keeps its own license, listed in `THIRD_PARTY_NOTICES.md`.
 
 ## Credits
 
