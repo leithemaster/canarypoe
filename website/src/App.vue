@@ -27,6 +27,7 @@ const coverLines: CoverLine[] = [
 
 const artUrl = `${import.meta.env.BASE_URL}cover-art.webp`
 const repoUrl = 'https://github.com/leithemaster/canarypoe'
+const coffeeUrl = 'https://buymeacoffee.com/liamnewgen'
 
 // Decorative barcode: fixed bar widths so it renders the same every time.
 const bars = [3, 1, 2, 1, 1, 3, 2, 1, 3, 1, 1, 2, 1, 3, 2, 2, 1, 1, 3, 1, 2, 1, 1, 3, 1, 2, 2, 1]
@@ -82,6 +83,14 @@ const bars = [3, 1, 2, 1, 1, 3, 2, 1, 3, 1, 1, 2, 1, 3, 2, 2, 1, 1, 3, 1, 2, 1, 
       Placeholder page. The real site is in the works.
       <a :href="repoUrl" target="_blank" rel="noopener">Follow on GitHub</a>
     </p>
+    <a class="coffee" :href="coffeeUrl" target="_blank" rel="noopener">
+      <img
+        src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"
+        alt="Buy Me a Coffee"
+        width="217"
+        height="60"
+      />
+    </a>
     <p class="legal">CanaryPoE is not affiliated with or endorsed by Grinding Gear Games.</p>
   </main>
 </template>
@@ -100,7 +109,7 @@ const bars = [3, 1, 2, 1, 1, 3, 2, 1, 3, 1, 1, 2, 1, 3, 2, 2, 1, 1, 3, 1, 2, 1, 
 /* ---- The cover. Everything inside scales with its width (cqw). ---- */
 .cover {
   position: relative;
-  width: min(92vw, calc((100svh - 7rem) * 2 / 3), 640px);
+  width: min(92vw, calc((100svh - 11rem) * 2 / 3), 640px);
   min-width: 300px;
   aspect-ratio: 2 / 3;
   overflow: hidden;
@@ -342,6 +351,31 @@ kbd {
 .note a {
   color: var(--canary);
   text-underline-offset: 0.2em;
+}
+
+.coffee {
+  display: block;
+  line-height: 0;
+  border-radius: 10px;
+  transition: transform 160ms ease-out;
+}
+
+.coffee img {
+  width: 174px;
+  height: auto;
+}
+
+.coffee:hover {
+  transform: translateY(-2px);
+}
+
+.coffee:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.coffee:focus-visible {
+  outline: 2px solid var(--canary);
+  outline-offset: 3px;
 }
 
 .legal {
