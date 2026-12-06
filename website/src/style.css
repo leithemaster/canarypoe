@@ -1,18 +1,57 @@
+/* CanaryPoE website: tokens and shared pieces. Values and roles: DESIGN.md. */
 :root {
-  --ink: #16171a;
-  --cream: #f4ead8;
-  --red: #e8382f;
-  --teal: #1f6f6b;
-  --canary: #ffd23f;
+  /* colour: Rust dawn */
+  --bg: #0c1018;
+  --surface: #151b26;
+  --surface-2: #1c2331;
+  --line: #263041;
+  --line-2: #333e52;
+  --ink: #e8ecf2;
+  --muted: #a3acb9;
+  --faint: #8a93a3;
+  --off: #697284;
+  --sun: #e8603f;
+  --on-sun: #0c1018;
+  --price: #ef6a47;
+  --bird: #f2ebdf;
+  --ok: #6fdc9f;
+  --rare: #ffff77;
+  --magic: #9db3ff;
+
+  --l-bg: #eef1f5;
+  --l-surface: #dfe3ea;
+  --l-ink: #0c1018;
+  --l-muted: #4b5463;
+  --l-sun: #c4402a;
+
+  /* type */
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  /* space (4px base) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 120px;
+
+  --edge: clamp(20px, 5.6vw, 80px);
+  --nav-h: 72px;
+  --shadow: 0 24px 60px -12px rgb(0 0 0 / 0.7);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   color-scheme: dark;
-  font-family: 'Archivo Narrow', system-ui, sans-serif;
-  color: var(--cream);
-  background:
-    radial-gradient(ellipse at 50% 0%, rgb(31 111 107 / 0.22), transparent 60%),
-    radial-gradient(ellipse at 50% 100%, rgb(232 56 47 / 0.14), transparent 55%),
-    var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.55 var(--sans);
   -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
 }
 
 *,
@@ -24,5 +63,229 @@
 html,
 body {
   margin: 0;
-  min-height: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(40px, 4.4vw, 63px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 2px;
+}
+
+.light :focus-visible {
+  outline-color: var(--l-sun);
+}
+
+/* ---- layout ---- */
+.wrap {
+  padding-inline: var(--edge);
+  max-width: 1600px;
+  margin-inline: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s-5);
+}
+
+.section {
+  position: relative;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + var(--s-7)) 0 var(--s-8);
+}
+
+.section-intro {
+  align-items: start;
+}
+
+.section-intro h2 {
+  grid-column: 1 / span 5;
+}
+
+.section-intro p {
+  grid-column: 7 / span 6;
+  color: var(--muted);
+}
+
+.light {
+  background: var(--l-bg);
+  color: var(--l-ink);
+}
+
+.light .section-intro p {
+  color: var(--l-ink);
+}
+
+.label {
+  font: 500 13px/1.4 var(--sans);
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+.light .label {
+  color: var(--l-muted);
+}
+
+/* ---- buttons and links ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  height: 44px;
+  padding: 0 var(--s-5);
+  border: 0;
+  border-radius: 8px;
+  font: 500 16px/1 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease),
+    background-color 160ms var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn--primary {
+  background: var(--sun);
+  color: var(--on-sun);
+}
+
+.btn--primary:hover {
+  background: #ee6d4d;
+}
+
+.light .btn--primary {
+  background: var(--l-sun);
+  color: #fff;
+}
+
+.btn--text {
+  padding: 0 var(--s-2);
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.btn--text:hover {
+  text-decoration-color: var(--sun);
+}
+
+.arrow {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 160ms var(--ease);
+}
+
+.btn:hover .arrow,
+.link:hover .arrow {
+  transform: translateX(3px);
+}
+
+.link {
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.link:hover {
+  text-decoration-color: var(--sun);
+}
+
+kbd {
+  font: 500 12px var(--mono);
+  border: 1px solid var(--line-2);
+  border-radius: 5px;
+  padding: 1px 6px;
+  color: var(--muted);
+}
+
+/* ---- hero entrance and reveal ---- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.enter > * {
+  animation: rise 600ms var(--ease) both;
+}
+
+.enter > :nth-child(2) {
+  animation-delay: 120ms;
+}
+
+@media (max-width: 1023px) {
+  .section-intro h2,
+  .section-intro p {
+    grid-column: 1 / -1;
+  }
+
+  .section {
+    min-height: 0;
+    padding: calc(var(--nav-h) + var(--s-6)) 0 var(--s-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

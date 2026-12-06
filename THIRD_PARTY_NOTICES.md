@@ -1,6 +1,14 @@
 # Third-party notices
 
-CanaryPoE includes code from the projects below.
+CanaryPoE includes code and media from the sources below.
+
+## Website hero photograph
+
+"Tartu Toomkiriku varemed öösel 2" by Hei1972, from Wikimedia Commons:
+https://commons.wikimedia.org/wiki/File:Tartu_Toomkiriku_varemed_%C3%B6%C3%B6sel_2.jpg
+
+Licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0).
+Resized for the website: `website/public/img/scene-960.jpg`, `website/public/img/scene-1280.jpg`.
 
 ## Exiled Exchange 2
 
